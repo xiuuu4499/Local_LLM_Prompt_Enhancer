@@ -1,0 +1,49 @@
+{
+    "image": "mcr.microsoft.com/devcontainers/universal:2",
+    "postStartCommand": [
+        "bash",
+        "-lc",
+        "\"$HOME/bin/clone-devcontainer-repos.sh\" \"${localWorkspaceFolder}/.devcontainer/devcontainer.json\" \"$(dirname \"${localWorkspaceFolder}\")\""
+    ],
+    "features": {
+        "ghcr.io/sliekens/devcontainer-features/codex:1": {},
+        "ghcr.io/stu-bell/devcontainer-features/gemini-cli": {
+            "node_min_major_version": "20"
+        },
+        "ghcr.io/sliekens/devcontainer-features/grok-build:1": {}
+    },
+    "customizations": {
+        "codespaces": {
+            "repositories": {
+                "xiuuu4499/Local_LLM_Prompt_Enhancer": {
+                    "permissions": {
+                        "contents": "write",
+                        "pull_requests": "write"
+                    }
+                },
+                "xiuuu4499/dotfiles": {
+                    "permissions": {
+                        "contents": "write",
+                        "pull_requests": "write"
+                    }
+                },
+                "xiuuu4499/comfyui-custom-node-skills": {
+                    "permissions": {
+                        "contents": "write",
+                        "pull_requests": "write"
+                    }
+                },
+                "openFiles": [
+                    "README.md"
+                ]
+            },
+            "vscode": {
+                "extensions": [
+                    "openai.chatgpt",
+                    "Google.geminicodeassist",
+                    "PawelHuryn.grok-vscode-phuryn"
+                ]
+            }
+        }
+    }
+}
